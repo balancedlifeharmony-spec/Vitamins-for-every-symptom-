@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitamins for Every Symptom - Comprehensive Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .search-bar {
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            outline: none;
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .vitamins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .vitamin-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .vitamin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+        }
+        
+        .vitamin-card.expanded {
+            background: #f8f9ff;
+            border-color: #667eea;
+        }
+        
+        .symptom-title {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .vitamin-info {
+            color: #764ba2;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .scientific-evidence {
+            background: #e8f2ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .evidence-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .evidence-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .detailed-info {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .detailed-info.show {
+            display: block;
+        }
+        
+        .food-sources, .supplements-info, .references {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .food-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .food-item {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .supplement-dosage {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .reference-link {
+            display: block;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .reference-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .expand-icon {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .vitamin-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .disclaimer {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .disclaimer-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #667eea;
+        }
+        
+        .footer-content p {
+            margin: 8px 0;
+            color: #333;
+        }
+        
+        .footer-content p:first-child {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .footer-content p:last-child {
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        
+        .footer-content a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-content a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .vitamins-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .vitamin-card {
+                padding: 20px;
+            }
+            
+            .footer {
+                padding: 20px;
+            }
+            
+            .footer-content p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧬 Vitamins for Every Symptom</h1>
+            <p>Evidence-based guide to vitamin deficiencies and their symptoms</p>
+            <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.8;">Backed by scientific research with comprehensive food sources and supplement guidance</p>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by symptom, vitamin, or food source...">
+            <span class="search-icon">🔍</span>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Symptoms</button>
+            <button class="filter-btn" data-filter="energy">Energy & Fatigue</button>
+            <button class="filter-btn" data-filter="immune">Immune System</button>
+            <button class="filter-btn" data-filter="skin">Skin & Hair</button>
+            <button class="filter-btn" data-filter="mental">Mental Health</button>
+            <button class="filter-btn" data-filter="bone">Bone & Muscle</button>
+        </div>
+        
+        <div class="vitamins-grid" id="vitaminsGrid">
+            <!-- Vitamin cards will be populated by JavaScript -->
+        </div>
+        
+        <div class="disclaimer">
+            <div class="disclaimer-title">⚠️ Important Medical Disclaimer</div>
+            <p>This information is for educational purposes only and should not replace professional medical advice. Always consult with a healthcare provider before starting any supplement regimen, especially if you have underlying health conditions or take medications. Vitamin deficiency diagnosis requires proper medical testing.</p>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-content">
+                <p><strong>Built by Victory Hour Multimedia Inc.</strong></p>
+                <p>🌐 <a href="https://www.victoryhourmedia.com" target="_blank">www.victoryhourmedia.com</a> | ✉️ <a href="mailto:info@victoryhourmedia.com">info@victoryhourmedia.com</a></p>
+                <p><em>We build brands that lead. From strategy to design to digital presence—your growth is our mission.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const vitaminData = [
+            {
+                symptom: "Fatigue",
+                vitamin: "Vitamin B12",
+                category: "energy",
+                evidence: "Multiple studies show B12 deficiency causes pronounced symptoms of exhaustion and fatigue, even in the low-normal range. The vitamin is essential for red blood cell formation and DNA synthesis.",
+                foods: ["Clams (7000% DV)", "Beef liver (3570% DV)", "Sardines (554% DV)", "Salmon", "Beef", "Fortified cereals", "Dairy products", "Eggs"],
+                supplements: "2.4 mcg daily for adults. For deficiency: 1000 mcg monthly injections or high-dose oral supplements.",
+                references: [
+                    {title: "PMC - B12 Deficiency as Cause of Fatigue", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9277128/"},
+                    {title: "Harvard Health - B12 Deficiency", url: "https://www.health.harvard.edu/blog/vitamin-b12-deficiency-can-be-sneaky-harmful-201301105780"},
+                    {title: "StatPearls - Vitamin B12 Deficiency", url: "https://www.ncbi.nlm.nih.gov/books/NBK441923/"}
+                ]
+            },
+            {
+                symptom: "Weak immunity",
+                vitamin: "Vitamin C",
+                category: "immune",
+                evidence: "Vitamin C supports both innate and adaptive immune systems. Deficiency results in impaired immunity and higher susceptibility to infections. It enhances neutrophil function and antibody production.",
+                foods: ["Citrus fruits (oranges, lemons)", "Strawberries", "Bell peppers", "Broccoli", "Brussels sprouts", "Kiwi", "Papaya", "Cantaloupe"],
+                supplements: "75-90 mg daily for adults. For treatment: 1-2g daily. Upper limit: 2000mg daily.",
+                references: [
+                    {title: "PMC - Vitamin C and Immune Function", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5707683/"},
+                    {title: "PubMed - Vitamin C and Immunity", url: "https://pubmed.ncbi.nlm.nih.gov/29099763/"},
+                    {title: "Harvard Health - Vitamin C Myths", url: "https://www.health.harvard.edu/nutrition/myths-and-truths-about-vitamin-c"}
+                ]
+            },
+            {
+                symptom: "Hair fall",
+                vitamin: "Biotin (Vitamin B7)",
+                category: "skin",
+                evidence: "Studies show 38% of women with hair loss had biotin deficiency. However, supplementation only benefits those with actual deficiency or specific genetic conditions.",
+                foods: ["Beef liver", "Eggs (especially yolk)", "Salmon", "Sweet potatoes", "Almonds", "Spinach", "Broccoli", "Seeds"],
+                supplements: "30 mcg daily (adequate intake). For deficiency: 300-3000 mcg daily. No upper limit established.",
+                references: [
+                    {title: "PMC - Biotin Use for Hair Loss Review", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582478/"},
+                    {title: "PMC - Serum Biotin in Hair Loss", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4989391/"},
+                    {title: "Harvard Nutrition Source - Biotin", url: "https://nutritionsource.hsph.harvard.edu/biotin-vitamin-b7/"}
+                ]
+            },
+            {
+                symptom: "Dry skin",
+                vitamin: "Vitamin E",
+                category: "skin",
+                evidence: "Vitamin E is a powerful antioxidant that protects cell membranes. Deficiency can lead to skin problems, though severe deficiency is rare in healthy individuals.",
+                foods: ["Sunflower seeds", "Almonds", "Hazelnuts", "Avocado", "Spinach", "Vegetable oils", "Wheat germ", "Fortified cereals"],
+                supplements: "15 mg daily for adults. Upper limit: 1000mg daily from supplements.",
+                references: [
+                    {title: "Linus Pauling Institute - Vitamin E", url: "https://lpi.oregonstate.edu/mic/vitamins/vitamin-E"},
+                    {title: "NIH - Vitamin E Fact Sheet", url: "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/"}
+                ]
+            },
+            {
+                symptom: "Frequent colds",
+                vitamin: "Vitamin D",
+                category: "immune",
+                evidence: "Multiple studies show vitamin D deficiency increases risk of respiratory infections. Supplementation reduces infection risk by up to 12%, especially in deficient individuals.",
+                foods: ["Fatty fish (salmon, mackerel)", "Fortified milk", "Fortified cereals", "Egg yolks", "Mushrooms (UV-exposed)", "Cod liver oil"],
+                supplements: "600-800 IU daily for adults. For deficiency: 1000-2000 IU daily. Upper limit: 4000 IU daily.",
+                references: [
+                    {title: "Harvard Gazette - Vitamin D vs Colds", url: "https://news.harvard.edu/gazette/story/2017/02/study-confirms-vitamin-d-protects-against-cold-and-flu/"},
+                    {title: "PMC - Vitamin D and Common Colds", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5949172/"},
+                    {title: "UCLA Health - Vitamin D and Immunity", url: "https://www.uclahealth.org/news/article/ask-the-doctors-can-vitamin-d-protect-against-colds-and-flu"}
+                ]
+            },
+            {
+                symptom: "Muscle cramps",
+                vitamin: "Magnesium + Vitamin D",
+                category: "bone",
+                evidence: "Magnesium deficiency is a common cause of muscle cramps. Magnesium plays a crucial role in muscle and nerve function, working with vitamin D for optimal absorption.",
+                foods: ["Dark leafy greens", "Nuts and seeds", "Whole grains", "Legumes", "Dark chocolate", "Avocado", "Bananas", "Fish"],
+                supplements: "Magnesium: 400-420mg daily for men, 310-320mg for women. Take with vitamin D for better absorption.",
+                references: [
+                    {title: "NIH - Magnesium Fact Sheet", url: "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"},
+                    {title: "Studies on Magnesium Deficiency", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6024559/"}
+                ]
+            },
+            {
+                symptom: "Poor vision at night",
+                vitamin: "Vitamin A",
+                category: "energy",
+                evidence: "Vitamin A is essential for rhodopsin formation in the retina. Deficiency causes night blindness and is a leading cause of preventable blindness worldwide.",
+                foods: ["Sweet potatoes", "Carrots", "Spinach", "Kale", "Beef liver", "Fish", "Dairy products", "Eggs"],
+                supplements: "900 mcg daily for men, 700 mcg for women. Upper limit: 3000 mcg daily.",
+                references: [
+                    {title: "NIH - Vitamin A Fact Sheet", url: "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"},
+                    {title: "WHO - Vitamin A Deficiency", url: "https://www.who.int/news-room/fact-sheets/detail/vitamin-a-deficiency"}
+                ]
+            },
+            {
+                symptom: "Slow wound healing",
+                vitamin: "Vitamin C + Zinc",
+                category: "immune",
+                evidence: "Vitamin C is essential for collagen synthesis, crucial for wound healing. Zinc supports immune function and tissue repair. Both deficiencies significantly impair healing.",
+                foods: ["Citrus fruits", "Berries", "Oysters", "Beef", "Pumpkin seeds", "Legumes", "Nuts", "Whole grains"],
+                supplements: "Vitamin C: 75-90mg daily. Zinc: 8-11mg daily. Higher doses may be needed for wound healing under medical supervision.",
+                references: [
+                    {title: "PMC - Vitamin C in Wound Healing", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6204628/"},
+                    {title: "Zinc and Wound Healing Studies", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2903966/"}
+                ]
+            },
+            {
+                symptom: "Mood swings / Anxiety",
+                vitamin: "Vitamin B6 + Magnesium",
+                category: "mental",
+                evidence: "B6 is crucial for neurotransmitter synthesis (serotonin, dopamine). Magnesium deficiency is linked to anxiety and mood disorders. Both work synergistically.",
+                foods: ["Chickpeas", "Tuna", "Chicken", "Potatoes", "Bananas", "Fortified cereals", "Nuts", "Seeds"],
+                supplements: "B6: 1.3-1.7mg daily. Magnesium: 400-420mg daily for men, 310-320mg for women.",
+                references: [
+                    {title: "NIH - Vitamin B6 Fact Sheet", url: "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/"},
+                    {title: "Magnesium and Mental Health", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5452159/"}
+                ]
+            },
+            {
+                symptom: "Joint pain",
+                vitamin: "Vitamin D + K2",
+                category: "bone",
+                evidence: "Vitamin D deficiency is associated with musculoskeletal pain. K2 works with D to ensure proper calcium utilization in bones rather than soft tissues.",
+                foods: ["Fatty fish", "Fermented foods (natto)", "Grass-fed dairy", "Leafy greens", "Egg yolks", "Liver"],
+                supplements: "Vitamin D: 1000-2000 IU daily. K2: 90-120 mcg daily. Best taken together.",
+                references: [
+                    {title: "Vitamin D and Musculoskeletal Pain", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5949247/"},
+                    {title: "Vitamin K2 Research", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5494092/"}
+                ]
+            },
+            {
+                symptom: "Pale skin / Dizziness",
+                vitamin: "Iron + Vitamin B12",
+                category: "energy",
+                evidence: "Iron deficiency anemia causes pale skin and dizziness due to reduced oxygen transport. B12 deficiency can cause similar symptoms through megaloblastic anemia.",
+                foods: ["Red meat", "Liver", "Spinach", "Lentils", "Fortified cereals", "Dark chocolate", "Tofu", "Quinoa"],
+                supplements: "Iron: 8-18mg daily depending on gender/age. B12: 2.4 mcg daily. Take iron with vitamin C for better absorption.",
+                references: [
+                    {title: "NIH - Iron Deficiency Anemia", url: "https://www.nhlbi.nih.gov/health/anemia/iron-deficiency-anemia"},
+                    {title: "WHO - Iron Deficiency", url: "https://www.who.int/health-topics/anaemia"}
+                ]
+            },
+            {
+                symptom: "Brittle nails",
+                vitamin: "Biotin + Iron",
+                category: "skin",
+                evidence: "Biotin deficiency can cause brittle nails, though this is rare. Iron deficiency is a more common cause of nail problems including brittleness and spoon-shaped nails.",
+                foods: ["Eggs", "Liver", "Nuts", "Seeds", "Spinach", "Red meat", "Legumes", "Fortified cereals"],
+                supplements: "Biotin: 30 mcg daily. Iron: 8-18mg daily. Consider testing for deficiency before supplementing.",
+                references: [
+                    {title: "Biotin and Nail Health", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5582478/"},
+                    {title: "Iron and Nail Changes", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3149487/"}
+                ]
+            },
+            {
+                symptom: "Poor memory / Brain fog",
+                vitamin: "Omega-3 + B-complex",
+                category: "mental",
+                evidence: "Omega-3 fatty acids (DHA/EPA) are crucial for brain health. B vitamins support neurotransmitter function and myelin formation. Deficiencies affect cognitive function.",
+                foods: ["Fatty fish", "Walnuts", "Flaxseeds", "Chia seeds", "Whole grains", "Eggs", "Leafy greens", "Legumes"],
+                supplements: "Omega-3: 1000-2000mg daily (EPA/DHA). B-complex: Follow label instructions. Consider testing B12 and folate levels.",
+                references: [
+                    {title: "Omega-3 and Brain Health", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4728620/"},
+                    {title: "B Vitamins and Cognitive Function", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6770181/"}
+                ]
+            },
+            {
+                symptom: "Constipation",
+                vitamin: "Magnesium + Fiber",
+                category: "bone",
+                evidence: "Magnesium helps relax intestinal muscles and draws water into intestines. Adequate fiber and hydration are also essential for regular bowel movements.",
+                foods: ["Leafy greens", "Whole grains", "Legumes", "Nuts", "Seeds", "Fruits", "Vegetables", "Prunes"],
+                supplements: "Magnesium: 200-400mg daily (start low). Increase fiber gradually with plenty of water.",
+                references: [
+                    {title: "Magnesium for Constipation", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3999603/"},
+                    {title: "Dietary Fiber Guidelines", url: "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/fiber/art-20043983"}
+                ]
+            },
+            {
+                symptom: "Numbness or tingling",
+                vitamin: "Vitamin B1/B12",
+                category: "mental",
+                evidence: "B vitamin deficiencies, particularly B1 (thiamine) and B12, can cause peripheral neuropathy with numbness and tingling, especially in hands and feet.",
+                foods: ["Whole grains", "Pork", "Fish", "Legumes", "Nuts", "Seeds", "Fortified cereals", "Nutritional yeast"],
+                supplements: "B1: 1.1-1.2mg daily. B12: 2.4 mcg daily. Higher doses may be needed for neuropathy under medical supervision.",
+                references: [
+                    {title: "B Vitamins and Neuropathy", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3844953/"},
+                    {title: "Thiamine Deficiency", url: "https://www.ncbi.nlm.nih.gov/books/NBK537204/"}
+                ]
+            }
+        ];
+
+        function createVitaminCard(data) {
+            return `
+                <div class="vitamin-card" data-category="${data.category}" onclick="toggleCard(this)">
+                    <div class="symptom-title">
+                        ${getSymptomIcon(data.symptom)} ${data.symptom}
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="vitamin-info">${data.vitamin}</div>
+                    <div class="scientific-evidence">
+                        <div class="evidence-title">🔬 Scientific Evidence</div>
+                        <div class="evidence-text">${data.evidence}</div>
+                    </div>
+                    
+                    <div class="detailed-info">
+                        <div class="food-sources">
+                            <div class="section-title">🥗 Best Food Sources</div>
+                            <div class="food-list">
+                                ${data.foods.map(food => `<span class="food-item">${food}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="supplements-info">
+                            <div class="section-title">💊 Supplement Guidance</div>
+                            <div class="supplement-dosage">${data.supplements}</div>
+                        </div>
+                        
+                        <div class="references">
+                            <div class="section-title">📚 Scientific References</div>
+                            ${data.references.map(ref => `<a href="${ref.url}" target="_blank" class="reference-link">${ref.title}</a>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getSymptomIcon(symptom) {
+            const icons = {
+                'Fatigue': '😴',
+                'Weak immunity': '🛡️',
+                'Hair fall': '💇',
+                'Dry skin': '🧴',
+                'Frequent colds': '🤧',
+                'Muscle cramps': '💪',
+                'Poor vision at night': '👁️',
+                'Slow wound healing': '🩹',
+                'Mood swings / Anxiety': '🧠',
+                'Joint pain': '🦴',
+                'Pale skin / Dizziness': '🩸',
+                'Brittle nails': '💅',
+                'Poor memory / Brain fog': '🧠',
+                'Constipation': '🤐',
+                'Numbness or tingling': '✋'
+            };
+            return icons[symptom] || '🔸';
+        }
+
+        function toggleCard(card) {
+            const detailedInfo = card.querySelector('.detailed-info');
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Close all other cards
+            document.querySelectorAll('.vitamin-card.expanded').forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('expanded');
+                    c.querySelector('.detailed-info').classList.remove('show');
+                }
+            });
+            
+            if (isExpanded) {
+                card.classList.remove('expanded');
+                detailedInfo.classList.remove('show');
+            } else {
+                card.classList.add('expanded');
+                detailedInfo.classList.add('show');
+            }
+        }
+
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.vitamin-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function searchCards(query) {
+            const cards = document.querySelectorAll('.vitamin-card');
+            const lowercaseQuery = query.toLowerCase();
+            
+            cards.forEach(card => {
+                const symptom = card.querySelector('.symptom-title').textContent.toLowerCase();
+                const vitamin = card.querySelector('.vitamin-info').textContent.toLowerCase();
+                const evidence = card.querySelector('.evidence-text').textContent.toLowerCase();
+                const foods = Array.from(card.querySelectorAll('.food-item')).map(item => item.textContent.toLowerCase()).join(' ');
+                
+                const matches = symptom.includes(lowercaseQuery) || 
+                               vitamin.includes(lowercaseQuery) || 
+                               evidence.includes(lowercaseQuery) ||
+                               foods.includes(lowercaseQuery);
+                
+                card.style.display = matches ? 'block' : 'none';
+            });
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.getElementById('vitaminsGrid');
+            grid.innerHTML = vitaminData.map(createVitaminCard).join('');
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                searchCards(e.target.value);
+            });
+            
+            // Filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    filterCards(btn.dataset.filter);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
